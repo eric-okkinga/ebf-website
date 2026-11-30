@@ -1,0 +1,79 @@
+# EBF website — homepage (huisstijl route A)
+
+Werkende homepage en nieuwsoverzicht op basis van de Figma-pagina "Homepage ontwerp — huisstijl route A" (desktop en mobiel).
+Statische HTML, CSS en JavaScript, zonder frameworks of buildstap.
+
+## Bekijken
+Open de map in een lokale webserver, bijvoorbeeld:
+
+```bash
+python3 -m http.server 8765
+```
+
+en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar de video en lettertypes laden dan soms niet.)
+
+## Opbouw
+- `index.html` — alle secties van de homepage, met de teksten uit Figma
+- `nieuws.html` — nieuwsoverzicht (zelfde header, footer, stijl en script als de homepage)
+- `nieuws-*.html` — één pagina per bericht (8 stuks)
+- `css/styles.css` — huisstijltokens (kleuren, typografie, afrondingen), layout, animaties en responsieve regels
+- `js/main.js` — header, mobiel menu, scroll-animaties, tellers en formuliercontrole
+- `assets/` — logo's (route A), pictogrammen, decoraties (SVG, exact uit Figma), foto's, portretten en de herovideo
+
+## Doelgroepkiezer en jaarplan
+- **Ik ben…** (onder de hero): kies Ondernemer, Onderwijs en kennis, Overheid of Talent. De pagina scrolt naar de programma's en toont alleen de programma's voor die doelgroep; "Toon alle programma's" of nogmaals klikken zet het filter uit.
+- **Jaarplan 2027** (na Impact): cover, korte intro, "Lees de verhalen" en "Download het jaarplan (pdf)".
+- Beide blokken staan ook in Figma (pagina "Homepage ontwerp — huisstijl route A", desktop en mobiel).
+
+## Nieuws & agenda
+- Een swipebare rij: op desktop drie artikelen in beeld, de rest via swipen, scrollen met het trackpad, slepen met de muis of de pijlknoppen rechtsboven. Op mobiel steekt het volgende artikel net in beeld.
+- Zes artikelen. De eerste drie komen uit Figma; de laatste drie zijn voorbeeldberichten met beelden uit het jaarplan (Jaarplan 2027, Bodemcampus, netwerkavond Ynbusiness). Titels en datums zijn placeholders.
+- Onderaan staat de knop "Bekijk al het nieuws", die naar `nieuws.html` gaat.
+
+## Nieuwsoverzicht (`nieuws.html`)
+- Blauwe kop met kruimelpad, filterknoppen (Alles, Nieuws, Agenda, Publicaties) en een raster van drie kolommen. Het nieuwste zichtbare bericht staat groot bovenaan, ook na filteren.
+- Direct linken naar een filter kan met `nieuws.html#agenda`, `#nieuws` of `#publicatie`; de footerlinks Nieuws, Agenda en Publicaties doen dat al.
+- Acht berichten, nieuwste eerst. Alle titels, samenvattingen en datums zijn placeholders.
+
+## Berichtpagina's (`nieuws-*.html`)
+- Per bericht: blauwe kop met kruimelpad, soort, titel en datum; een groot beeld; de tekst met intro, tussenkoppen, opsommingen en eventueel een citaat; en een kolom met (afhankelijk van de soort) een blok met datum/tijd/locatie en "Meld je aan", een downloadknop en/of een link naar de website van het programma. Daaronder delen via LinkedIn of link kopiëren, en "Meer uit het collectief" met drie andere berichten.
+- De homepage-rij en het overzicht linken naar deze pagina's.
+- De teksten zijn placeholders, zoveel mogelijk gebaseerd op `Tekst jaarplan EBF 2027.docx`. Tijd en locatie van de bijeenkomsten staan op "Volgt"; de downloadknoppen hebben nog geen pdf.
+- De grote beelden staan in `assets/img/nieuws/`. Die van de drie Figma-berichten komen in hoge resolutie uit Figma; de andere uit het jaarplan.
+
+## Programma-popup
+- Klik op een programmakaart (of "Lees meer") en er opent een popup met een beeld, de omschrijving van het programma en een knop naar de website. Sluiten kan met het kruisje, de Escape-toets of een klik naast de popup.
+- Het beeld is pagina 4 uit `Ontwerp_Jaarplan_4_VersieA.indd` (`assets/img/programma-beeld.webp`), voor alle programma's hetzelfde.
+- Teksten en url's staan in `index.html` in het blok `programma-data` en zijn eenvoudig aan te passen. De teksten komen uit `Tekst jaarplan EBF 2027.docx`, behalve die van Friese Kansen'24 en de Verkiezing Friese Onderneming van het Jaar: daarvoor stond geen tekst in het jaarplan, dus die zijn een voorstel.
+- Url's (gecontroleerd op 30 november 2026): wrk.frl, ynbusiness.nl, bodemcampus.nl (de site is nog leeg, "in aanbouw"), taf.frl, friesekansen.nl en bluedeltamonitor.nl (voor de Staat van het MKB). Voor Human Capital en de Verkiezing Friese Onderneming van het Jaar is geen eigen website gevonden; daar staat "De website volgt."
+
+## Portretten
+- De portretten bij "De mensen achter de beweging" zijn vrijstaand (`assets/img/portret-*.webp`, met transparantie), gemaakt van de bestanden in `ASSETS/Portretten_vrijstaand` (800×1200, omgezet naar 600 px breed). Ze staan op hetzelfde verloop en dezelfde ruit als de tegels van Vier opgaven: Hans-Paul op lichtblauw (Talent), Mascha op donkerblauw (Innovatie) en Vincent op groen (Vestigingsklimaat).
+- De oude foto's met de hoekige chevron-achtergrond (`portret-*.jpg`) staan er nog, maar de site gebruikt ze niet meer.
+
+## Animaties
+- **Hero-beeld:** de keyvisuals uit de HTML-test van het jaarplan 2027 (pagina 1, de cover, en pagina 6, "samen"). Ze wisselen elkaar doorlopend af: de ene bouwt zich op in ruitlagen, na een korte pauze komt de andere er op dezelfde manier overheen (elke 3,5 seconde, in `js/main.js`). De herhaling pauzeert als de header uit beeld is of het tabblad niet zichtbaar is. Lagen in `assets/img/kv/`; het podium van 1920×1080 schaalt mee met de header (`js/main.js`). De herovideo (`assets/video/`) wordt niet meer gebruikt. Bij "Verminder beweging" staat meteen de tweede keyvisual stil in beeld.
+- **Hero (openingsmoment):** de concentrische ruiten van de rimpeling dijen uit vanuit één punt, daarna komt de pay-off regel voor regel in beeld. Bij verder scrollen groeit de rimpeling mee.
+- **Eén impuls, drie manieren:** een kleine ruit groeit tijdens het scrollen uit tot drie ringen; de lijnen boven Richting, Verbinding en Uitvoering lopen mee.
+- **Lagenband:** de chevrons schuiven per laag binnen.
+- **Impact:** de kerncijfers tellen op.
+- **Reactie op de bezoeker:** in knoppen schuiven de drie pijltjes bij aanwijzen iets naar rechts, na elkaar (eerst de rechtse, dan de middelste, dan de linkse); pijltjes in links schuiven mee, tegels en foto's bewegen licht bij aanwijzen, de header wordt compact en verdwijnt bij omlaag scrollen.
+- Bij de systeeminstelling "Verminder beweging" staan alle animaties uit.
+
+## Maten
+- Alle maten in `css/styles.css` staan in `rem` (1rem = 16px bij de standaardinstelling van de browser), breakpoints in `em`, afspatiëring in `em`. Zo schaalt de hele site mee als een bezoeker de lettergrootte in de browser groter zet.
+- Uitzondering: `transform-origin` van de herorimpeling staat in SVG-eenheden (view-box), niet in CSS-pixels.
+- Afspatiëring: Neue Haas Regular +1% (`.01em`); de omschrijvingen in de lagenband +2% (`.02em`). Medium en Le Monde Courrier hebben hun eigen waarde.
+- Lichte tekst op donker (hero, Waarom, tegels, lagenband, contact, footer, gevulde knoppen) gebruikt de standaard-rendering van de browser, zodat Regular niet dunner oogt dan hij is. Donkere tekst op licht blijft `antialiased`.
+
+## Lettertypes
+Neue Haas Grotesk Display Pro en Le Monde Courrier worden nu gebruikt zoals ze lokaal geïnstalleerd zijn (Adobe Fonts).
+Voor de livegang: een Adobe Fonts-webproject aanmaken en de kit-link in `index.html` opnemen. Zonder die letters valt de site terug op Helvetica Neue en Georgia.
+
+## Nog niet in deze versie
+- Doelgroepen per programma zijn een voorstel (`data-voor` in index.html), laten controleren door EBF
+- Popup-teksten van Friese Kansen'24 en de Verkiezing Friese Onderneming van het Jaar, en de url's van Human Capital en de Verkiezing: laten aanvullen of controleren door EBF
+- De downloadknop van het jaarplan heeft nog geen pdf; de cover komt uit Ontwerp_Jaarplan_4_VersieA
+- Subpagina's, zoekfunctie en een CMS
+- Echte koppelingen: links naar opgaven en programma's zijn nu placeholders (`#`)
+- Versturen van het formulier: de controle werkt, het verzenden moet in de bouw worden gekoppeld
