@@ -1,16 +1,20 @@
-# EBF website — homepage (huisstijl route A)
+# EBF website — Economic Board Fryslân
 
-Werkende homepage en nieuwsoverzicht op basis van de Figma-pagina "Homepage ontwerp — huisstijl route A" (desktop en mobiel).
+**Online bekijken:** https://eric-okkinga.github.io/ebf-website/
+
+Werkende homepage, nieuwsoverzicht en berichtpagina's op basis van de Figma-pagina "Homepage ontwerp — huisstijl route A" (desktop en mobiel).
 Statische HTML, CSS en JavaScript, zonder frameworks of buildstap.
 
 ## Bekijken
-Open de map in een lokale webserver, bijvoorbeeld:
+Online via GitHub Pages: https://eric-okkinga.github.io/ebf-website/ (wordt automatisch bijgewerkt na elke push naar `main`).
+
+Lokaal: open de map in een webserver, bijvoorbeeld:
 
 ```bash
 python3 -m http.server 8765
 ```
 
-en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar de video en lettertypes laden dan soms niet.)
+en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar beelden en lettertypes laden dan soms niet.)
 
 ## Opbouw
 - `index.html` — alle secties van de homepage, met de teksten uit Figma
