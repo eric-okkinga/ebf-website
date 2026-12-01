@@ -177,6 +177,8 @@
         if (wasOut && !reduce) { li.classList.add('is-entering'); requestAnimationFrame(() => requestAnimationFrame(() => li.classList.remove('is-entering'))); }
       }
     });
+    const plist = $('[data-programs]');
+    if (plist) { plist.scrollTo({ left: 0 }); plist.dispatchEvent(new Event('scroll')); }
     if (!filterbar) return;
     if (voor) {
       filterText.innerHTML = '';
@@ -189,11 +191,11 @@
   choiceBtns.forEach(btn => btn.addEventListener('click', () => {
     const active = btn.getAttribute('aria-pressed') === 'true';
     applyFilter(active ? null : btn.dataset.voor, btn.dataset.naam);
-    // de kiezer staat boven de lijst: alleen scrollen als de programma's nog grotendeels buiten beeld staan
+    // de kiezer staat onder de lijst: alleen scrollen als de programma's (deels) buiten beeld staan
     const list = $('[data-programs]');
     if (!active && list) {
-      const top = list.getBoundingClientRect().top;
-      if (top > window.innerHeight * 0.85) window.scrollBy({ top: top - window.innerHeight * 0.6, behavior: reduce ? 'auto' : 'smooth' });
+      const r = list.getBoundingClientRect();
+      if (r.top < 100 || r.bottom > window.innerHeight) window.scrollBy({ top: r.top - 130, behavior: reduce ? 'auto' : 'smooth' });
     }
   }));
   const filterReset = $('[data-filter-reset]');
@@ -203,45 +205,48 @@
   const pdf = $('[data-pdf]');
   if (pdf && pdf.getAttribute('href') === '#') pdf.addEventListener('click', (e) => e.preventDefault());
 
-  /* ---------- nieuws: swipebare rij met pijlknoppen en slepen met de muis ---------- */
-  const news = $('[data-news]');
-  if (news) {
-    const prev = $('[data-news-prev]'), next = $('[data-news-next]');
-    const step = () => { const li = news.firstElementChild; return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(news).columnGap || 0) : news.clientWidth; };
-    const update = () => {
-      const max = news.scrollWidth - news.clientWidth - 2;
-      if (prev) prev.disabled = news.scrollLeft <= 2;
-      if (next) next.disabled = news.scrollLeft >= max;
+  /* ---------- carrousels (nieuws, programma's): swipen, pijlknoppen en slepen met de muis ---------- */
+  $$('[data-carousel]').forEach((list) => {
+    const prev = list.id ? $(`[data-carousel-prev="${list.id}"]`) : null;
+    const next = list.id ? $(`[data-carousel-next="${list.id}"]`) : null;
+    const step = () => {
+      const li = [...list.children].find(c => c.offsetWidth > 0);
+      return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0) : list.clientWidth;
     };
-    if (prev) prev.addEventListener('click', () => news.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
-    if (next) next.addEventListener('click', () => news.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
-    news.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth - 2;
+      if (prev) prev.disabled = list.scrollLeft <= 2;
+      if (next) next.disabled = list.scrollLeft >= max;
+    };
+    if (prev) prev.addEventListener('click', () => list.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    if (next) next.addEventListener('click', () => list.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    list.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
     window.addEventListener('resize', update);
     update();
     // slepen met de muis (aanraken en trackpad werken al vanzelf)
     let startX = 0, startLeft = 0, down = false, moved = false;
-    news.addEventListener('pointerdown', (e) => {
+    list.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      down = true; moved = false; startX = e.clientX; startLeft = news.scrollLeft;
+      down = true; moved = false; startX = e.clientX; startLeft = list.scrollLeft;
     });
     window.addEventListener('pointermove', (e) => {
       if (!down) return;
       const dx = e.clientX - startX;
-      if (!moved && Math.abs(dx) > 6) { moved = true; news.classList.add('is-dragging'); }
-      if (moved) news.scrollLeft = startLeft - dx;
+      if (!moved && Math.abs(dx) > 6) { moved = true; list.classList.add('is-dragging'); }
+      if (moved) list.scrollLeft = startLeft - dx;
     });
     window.addEventListener('pointerup', () => {
       if (!down) return;
       down = false;
       if (moved) {
-        const target = Math.round(news.scrollLeft / step()) * step();
-        news.classList.toggle('is-dragging', false);
-        news.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
+        const target = Math.round(list.scrollLeft / step()) * step();
+        list.classList.toggle('is-dragging', false);
+        list.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
       }
     });
-    news.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
-    news.addEventListener('dragstart', (e) => e.preventDefault());
-  }
+    list.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    list.addEventListener('dragstart', (e) => e.preventDefault());
+  });
 
   /* ---------- nieuwsoverzicht: filteren op soort, het eerste zichtbare bericht groot ---------- */
   const newsGrid = $('[data-news-grid]');

@@ -25,7 +25,7 @@ en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar b
 - `assets/` — logo's (route A), pictogrammen, decoraties (SVG, exact uit Figma), foto's, portretten en de herovideo
 
 ## Doelgroepkiezer en jaarplan
-- **Ik ben…** (in de Programma's-sectie, tussen de kop en de programma's): kies Ondernemer, Onderwijs en kennis, Overheid of Talent. De lijst eronder toont dan alleen de programma's voor die doelgroep; "Toon alle programma's" of nogmaals klikken zet het filter uit.
+- **Ik ben…** (in de Programma's-sectie, onder de carrousel): kies Ondernemer, Onderwijs en kennis, Overheid of Talent. De carrousel erboven toont dan alleen de programma's voor die doelgroep; "Toon alle programma's" of nogmaals klikken zet het filter uit.
 - **Jaarplan 2027** (na Impact): cover, korte intro, "Lees de verhalen" en "Download het jaarplan (pdf)".
 - Beide blokken staan ook in Figma (pagina "Homepage ontwerp — huisstijl route A", desktop en mobiel).
 
@@ -44,6 +44,10 @@ en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar b
 - De homepage-rij en het overzicht linken naar deze pagina's.
 - De teksten zijn placeholders, zoveel mogelijk gebaseerd op `Tekst jaarplan EBF 2027.docx`. Tijd en locatie van de bijeenkomsten staan op "Volgt"; de downloadknoppen hebben nog geen pdf.
 - De grote beelden staan in `assets/img/nieuws/`. Die van de drie Figma-berichten komen in hoge resolutie uit Figma; de andere uit het jaarplan.
+
+## Programma's
+- Een swipebare rij, net als Nieuws & agenda: op desktop vier programma's in beeld (tablet twee, mobiel één met de volgende net in beeld), verder via swipen, slepen of de pijlknoppen naast de kop. De doelgroepkiezer filtert de rij en zet hem terug naar het begin.
+- Beide carrousels gebruiken dezelfde code in `js/main.js` (`data-carousel`, met knoppen `data-carousel-prev` / `data-carousel-next`).
 
 ## Programma-popup
 - Klik op een programmakaart (of "Lees meer") en er opent een popup met een beeld, de omschrijving van het programma en een knop naar de website. Sluiten kan met het kruisje, de Escape-toets of een klik naast de popup.

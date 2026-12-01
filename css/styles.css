@@ -339,7 +339,17 @@ h2 {
 }
 
 /* Programma's */
-.programs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+/* Programma's: swipebare rij (scroll-snap), op desktop vier kaarten in beeld; zelfde werking als Nieuws.
+   Binnenruimte boven/onder + negatieve marge zodat het optillen en de schaduw bij aanwijzen niet worden afgesneden. */
+.programs {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 2rem) / 4); column-gap: 2rem;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+/* ruimte voor optillen en schaduw; ul.programs zodat ul[role="list"] { padding: 0 } deze niet overschrijft */
+ul.programs { padding: 0.375rem 1.5rem 2.75rem; margin: -0.375rem -1.5rem -2.75rem; scroll-padding-inline: 1.5rem; }
+.programs::-webkit-scrollbar { display: none; }
+.programs > li { scroll-snap-align: start; }
 .program {
   display: flex; flex-direction: column; height: 12.5rem; padding: 1.5rem; border-radius: var(--radius-card);
   border: 0.0625rem solid var(--middenblauw); text-decoration: none; color: var(--inkt);
@@ -351,7 +361,7 @@ h2 {
 .program__desc { font-size: 1rem; line-height: 1.2; letter-spacing: .01em; color: var(--inkt-3); }
 .more { --chev-shift: 0rem; margin-top: auto; display: inline-flex; align-items: center; gap: 0.625rem; font-weight: 500; font-size: 0.875rem; color: var(--middenblauw); letter-spacing: 0; }
 .more .chev { width: 1.5rem; height: 1.125rem; transform: translateX(var(--chev-shift)); transition: transform .35s var(--ease-out); }
-.program:hover { border-color: var(--diep-blauw); box-shadow: 0 0 0 0.0625rem var(--diep-blauw); transform: translateY(-0.125rem); }
+.program:hover { border-color: transparent; transform: translateY(-0.125rem); box-shadow: 0 0.875rem 2.25rem -0.75rem rgba(40,67,109,.42); } /* rand weg, ruime zachte schaduw zoals bij de Ik ben-knoppen */
 .program:hover .more { --chev-shift: 0.3125rem; }
 
 /* Impact */
@@ -364,7 +374,7 @@ h2 {
 /* Doelgroepkiezer */
 /* Wit, zodat de witte strook rechtsonder in de hero er naadloos in overloopt */
 /* Doelgroepkiezer: staat in de Programma's-sectie, tussen de kop en de programma's */
-.chooser { margin-bottom: 2.75rem; }
+.chooser { margin-top: 5.5rem; } /* de carrousel erboven heeft 2.75rem negatieve marge voor de schaduw */
 .chooser__inner { display: grid; grid-template-columns: minmax(0, 22.5rem) 1fr; align-items: center; gap: 3rem; }
 .chooser__title { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: clamp(2.125rem, 3.2vw, 2.875rem); line-height: 1; color: var(--diep-blauw); letter-spacing: -.01em; }
 .chooser__lead { margin-top: 0.625rem; font-size: 1.0625rem; line-height: 1.35; letter-spacing: .01em; color: var(--inkt-2); }
@@ -383,7 +393,7 @@ h2 {
 .chooser__btn[aria-pressed="true"] .chev { color: var(--blauw-licht); }
 
 /* Filter op programma's */
-.filterbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: -1rem 0 1.5rem; padding: 0.875rem 1.125rem; border-radius: var(--radius-card); background: var(--mist); }
+.filterbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.5rem 0 0; padding: 0.875rem 1.125rem; border-radius: var(--radius-card); background: var(--mist); }
 .filterbar[hidden] { display: none; }
 .filterbar__text { font-size: 1.0625rem; color: var(--inkt-2); }
 .filterbar__text strong { font-weight: 500; color: var(--diep-blauw); letter-spacing: 0; }
@@ -589,8 +599,8 @@ html:has(.popup[open]) { overflow: hidden; }
 }
 .posts::-webkit-scrollbar { display: none; }
 .posts > li { scroll-snap-align: start; }
-.posts.is-dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
-.posts.is-dragging .post { pointer-events: none; }
+[data-carousel].is-dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+[data-carousel].is-dragging a { pointer-events: none; }
 .posts:focus-visible { outline-offset: 0.375rem; }
 .news-more { margin-top: 2.5rem; }
 /* buitenste kolommen lijnen uit met de rest van de pagina; scheidingslijn midden in de tussenruimte */
@@ -714,7 +724,8 @@ html:has(.popup[open]) { overflow: hidden; }
    ========================================================= */
 @media (max-width: 73.75em) {
   .main-nav ul { display: none; }
-  .verbs, .tiles, .programs { grid-template-columns: repeat(2, 1fr); }
+  .verbs, .tiles { grid-template-columns: repeat(2, 1fr); }
+  .programs { grid-auto-columns: calc((100% - 2rem) / 2); }
   .verb:nth-child(3) { border-left: 0; }
   .board { grid-template-columns: 1fr; }
   .chooser__inner { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -793,8 +804,9 @@ html:has(.popup[open]) { overflow: hidden; }
   .jaarplan__actions .btn { width: 100%; justify-content: space-between; height: 3.5rem; }
   .intro-head { grid-template-columns: 1fr; }
   .impulse { width: 9.375rem; margin: 0 0 0.5rem; justify-self: end; --unit: 1.625rem; }
-  .pillars, .stats, .tiles, .programs, .verbs { grid-template-columns: 1fr; }
+  .pillars, .stats, .tiles, .verbs { grid-template-columns: 1fr; }
   .posts { grid-auto-columns: 82%; column-gap: 1rem; }
+  .programs { grid-auto-columns: 82%; column-gap: 1rem; }
   .news-head { margin-bottom: 1.75rem; }
   .news-nav { display: none; }
   .news-more .btn { width: 100%; justify-content: space-between; height: 3.5rem; }
