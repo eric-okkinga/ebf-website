@@ -189,7 +189,12 @@
   choiceBtns.forEach(btn => btn.addEventListener('click', () => {
     const active = btn.getAttribute('aria-pressed') === 'true';
     applyFilter(active ? null : btn.dataset.voor, btn.dataset.naam);
-    if (!active) $('#programmas').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    // de kiezer staat boven de lijst: alleen scrollen als de programma's nog grotendeels buiten beeld staan
+    const list = $('[data-programs]');
+    if (!active && list) {
+      const top = list.getBoundingClientRect().top;
+      if (top > window.innerHeight * 0.85) window.scrollBy({ top: top - window.innerHeight * 0.6, behavior: reduce ? 'auto' : 'smooth' });
+    }
   }));
   const filterReset = $('[data-filter-reset]');
   if (filterReset) filterReset.addEventListener('click', () => applyFilter(null));

@@ -88,6 +88,8 @@ ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
   text-transform: uppercase;
   color: var(--middenblauw);
 }
+/* koppen in Le Monde Courrier (zoals de headerkop) */
+.h2--serif { font-family: var(--serif); font-style: italic; font-weight: 700; letter-spacing: 0; line-height: 1.02; }
 h2 {
   font-weight: 500;
   font-size: clamp(1.8125rem, 3.6vw, 3.25rem);
@@ -190,9 +192,10 @@ h2 {
   font-size: clamp(2.625rem, 6.7vw, 6rem); line-height: .92; letter-spacing: 0;
   margin-bottom: 1.625rem; max-width: 8.2em;
 }
-.hero__title .line { display: block; overflow: hidden; padding: .04em .12em .2em 0; margin-bottom: -.24em; }
+/* ruim genoeg onder de regel zodat de staart van de g (Le Monde) niet wordt afgesneden; regelafstand blijft gelijk */
+.hero__title .line { display: block; overflow: hidden; padding: .04em .12em .32em 0; margin-bottom: -.36em; }
 .hero__title .line > span { display: inline-block; }
-.hero__lead { font-size: clamp(1.0625rem, 1.46vw, 1.3125rem); line-height: 1.45; max-width: 21em; margin-bottom: 2.25rem; text-shadow: 0 0.0625rem 0.75rem rgba(29,29,27,.45); }
+.hero__lead { font-size: clamp(1.0625rem, 1.46vw, 1.3125rem); line-height: 1.3; letter-spacing: .02em; max-width: 21em; margin-bottom: 2.25rem; text-shadow: 0 0.0625rem 0.75rem rgba(29,29,27,.45); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 0.625rem; }
 .hero__role {
   position: absolute; right: var(--gutter); bottom: 2.125rem;
@@ -260,7 +263,7 @@ h2 {
 .waarom__deco { position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; }
 .waarom__content { position: relative; padding-block: var(--section-y); }
 .waarom .section-head { max-width: 35rem; margin-bottom: 1.625rem; }
-.waarom .lead { max-width: 34.8125rem; }
+.waarom .lead { max-width: 34.8125rem; letter-spacing: .02em; } /* +1% extra afspatiëring (2%), zoals in de lagenband */
 
 /* Wat EBF doet */
 .verbs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 3rem; }
@@ -360,9 +363,10 @@ h2 {
 
 /* Doelgroepkiezer */
 /* Wit, zodat de witte strook rechtsonder in de hero er naadloos in overloopt */
-.chooser { background: #fff; }
-.chooser__inner { display: grid; grid-template-columns: minmax(0, 22.5rem) 1fr; align-items: center; gap: 3rem; padding-block: 2.75rem; border-bottom: 0.0625rem solid var(--lijn); }
-.chooser__title { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: clamp(2.125rem, 3.2vw, 2.875rem); line-height: 1; color: var(--diep-blauw); letter-spacing: 0; }
+/* Doelgroepkiezer: staat in de Programma's-sectie, tussen de kop en de programma's */
+.chooser { margin-bottom: 2.75rem; }
+.chooser__inner { display: grid; grid-template-columns: minmax(0, 22.5rem) 1fr; align-items: center; gap: 3rem; }
+.chooser__title { font-family: var(--sans); font-style: normal; font-weight: 500; font-size: clamp(2.125rem, 3.2vw, 2.875rem); line-height: 1; color: var(--diep-blauw); letter-spacing: -.01em; }
 .chooser__lead { margin-top: 0.625rem; font-size: 1.0625rem; line-height: 1.35; letter-spacing: .01em; color: var(--inkt-2); }
 .chooser__options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
 .chooser__btn {
@@ -768,8 +772,8 @@ html:has(.popup[open]) { overflow: hidden; }
   .menu-toggle[aria-expanded="true"] .menu-toggle__bars span:nth-child(3) { transform: translateY(-0.4844rem) rotate(-45deg); }
 
   .hero { height: auto; min-height: 40rem; display: flex; flex-direction: column; justify-content: flex-end; overflow: clip; background: var(--papier); }
-  .hero__media { height: 40rem; }
-  .hero__ripple { height: 40rem; bottom: auto; right: -42vw; }
+  .hero__media { height: 44rem; }
+  .hero__ripple { height: 44rem; bottom: auto; right: -42vw; }
   .hero__video { object-position: 58% 50%; }
   .hero__shade { background: linear-gradient(180deg, rgba(29,29,27,0) 28%, rgba(29,29,27,.62) 66%, rgba(29,29,27,.78) 100%); }
   .hero__content { height: auto; padding-top: 22.5rem; padding-bottom: 1.75rem; }
@@ -778,10 +782,9 @@ html:has(.popup[open]) { overflow: hidden; }
   .hero__actions { position: relative; flex-direction: column; margin: 3.375rem 0rem 0; }
   .hero__actions .btn { justify-content: space-between; width: 100%; height: 3.5rem; }
   .hero__actions .btn--ghost-light { color: var(--middenblauw); border-color: var(--middenblauw); background: #fff; }
-  .hero__role { display: none; }
+  .hero__role, .hero__panel { display: none; } /* het witte hoekje is er alleen voor het label, dat op mobiel verborgen is */
   .hero { padding-bottom: 1.625rem; }
 
-  .chooser__inner { padding-block: 2rem 2.25rem; }
   .chooser__options { grid-template-columns: 1fr 1fr; gap: 0.625rem; }
   .chooser__btn { height: 3.75rem; font-size: 1rem; padding: 0 0.875rem 0 1rem; }
   .chooser__btn .chev { width: 1.375rem; height: 1.0625rem; }

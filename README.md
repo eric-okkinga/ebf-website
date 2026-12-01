@@ -25,7 +25,7 @@ en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar b
 - `assets/` — logo's (route A), pictogrammen, decoraties (SVG, exact uit Figma), foto's, portretten en de herovideo
 
 ## Doelgroepkiezer en jaarplan
-- **Ik ben…** (onder de hero): kies Ondernemer, Onderwijs en kennis, Overheid of Talent. De pagina scrolt naar de programma's en toont alleen de programma's voor die doelgroep; "Toon alle programma's" of nogmaals klikken zet het filter uit.
+- **Ik ben…** (in de Programma's-sectie, tussen de kop en de programma's): kies Ondernemer, Onderwijs en kennis, Overheid of Talent. De lijst eronder toont dan alleen de programma's voor die doelgroep; "Toon alle programma's" of nogmaals klikken zet het filter uit.
 - **Jaarplan 2027** (na Impact): cover, korte intro, "Lees de verhalen" en "Download het jaarplan (pdf)".
 - Beide blokken staan ook in Figma (pagina "Homepage ontwerp — huisstijl route A", desktop en mobiel).
 
@@ -67,7 +67,7 @@ en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar b
 ## Maten
 - Alle maten in `css/styles.css` staan in `rem` (1rem = 16px bij de standaardinstelling van de browser), breakpoints in `em`, afspatiëring in `em`. Zo schaalt de hele site mee als een bezoeker de lettergrootte in de browser groter zet.
 - Uitzondering: `transform-origin` van de herorimpeling staat in SVG-eenheden (view-box), niet in CSS-pixels.
-- Afspatiëring: Neue Haas Regular +1% (`.01em`); de omschrijvingen in de lagenband +2% (`.02em`). Medium en Le Monde Courrier hebben hun eigen waarde.
+- Afspatiëring: Neue Haas Regular +1% (`.01em`); de omschrijvingen in de lagenband en de tekst in het Waarom-blok +2% (`.02em`). Medium en Le Monde Courrier hebben hun eigen waarde.
 - Lichte tekst op donker (hero, Waarom, tegels, lagenband, contact, footer, gevulde knoppen) gebruikt de standaard-rendering van de browser, zodat Regular niet dunner oogt dan hij is. Donkere tekst op licht blijft `antialiased`.
 
 ## Lettertypes
