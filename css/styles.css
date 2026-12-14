@@ -248,7 +248,9 @@ h2 {
   14%  { scale: 1; }
   100% { scale: 1; }
 }
-.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 0; list-style: none; }
+.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 0; list-style: none; }
+.pillar__n { display: block; margin-bottom: 0.5rem; font-weight: 500; font-size: 1.125rem; color: var(--middenblauw); letter-spacing: 0; }
+.intro-head .lead { max-width: 36em; }
 .pillar { position: relative; padding-top: 1.25rem; }
 .pillar::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 0.1875rem; border-radius: 0.1875rem;
@@ -263,7 +265,8 @@ h2 {
 .waarom__deco { position: absolute; left: 0; top: 0; height: 100%; width: auto; max-width: none; }
 .waarom__content { position: relative; padding-block: var(--section-y); }
 .waarom .section-head { max-width: 35rem; margin-bottom: 1.625rem; }
-.waarom .lead { max-width: 34.8125rem; letter-spacing: .02em; } /* +1% extra afspatiëring (2%), zoals in de lagenband */
+.waarom .lead { max-width: 34.8125rem; letter-spacing: .02em; }
+.waarom__link { margin-top: 2rem; } /* +1% extra afspatiëring (2%), zoals in de lagenband */
 
 /* Wat EBF doet */
 .verbs { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 3rem; }
@@ -724,7 +727,7 @@ html:has(.popup[open]) { overflow: hidden; }
    ========================================================= */
 @media (max-width: 73.75em) {
   .main-nav ul { display: none; }
-  .verbs, .tiles { grid-template-columns: repeat(2, 1fr); }
+  .verbs, .tiles, .pillars { grid-template-columns: repeat(2, 1fr); }
   .programs { grid-auto-columns: calc((100% - 2rem) / 2); }
   .verb:nth-child(3) { border-left: 0; }
   .board { grid-template-columns: 1fr; }
@@ -824,7 +827,7 @@ html:has(.popup[open]) { overflow: hidden; }
   .people { grid-template-columns: repeat(3, 1fr); gap: 0.625rem; }
   .person__name { font-size: 0.875rem; }
   .waarom { flex-direction: column; align-items: stretch; min-height: 0; }
-  .waarom__photo { position: relative; height: 18.75rem; order: 2; object-position: 74% 50%; }
+  .waarom__photo { position: relative; height: 18.75rem; order: 2; object-position: 90% 50%; }
   .waarom__deco { height: 100%; opacity: .9; }
   .waarom__content { padding-block: 3rem; }
   .contact__inner { padding-block: 4rem; }

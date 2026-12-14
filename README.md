@@ -62,7 +62,7 @@ en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar b
 ## Animaties
 - **Hero-beeld:** de keyvisuals uit de HTML-test van het jaarplan 2027 (pagina 1, de cover, en pagina 6, "samen"). Ze wisselen elkaar doorlopend af: de ene bouwt zich op in ruitlagen, na een korte pauze komt de andere er op dezelfde manier overheen (elke 3,5 seconde, in `js/main.js`). De herhaling pauzeert als de header uit beeld is of het tabblad niet zichtbaar is. Lagen in `assets/img/kv/`; het podium van 1920×1080 schaalt mee met de header (`js/main.js`). De herovideo (`assets/video/`) wordt niet meer gebruikt. Bij "Verminder beweging" staat meteen de tweede keyvisual stil in beeld.
 - **Hero (openingsmoment):** de concentrische ruiten van de rimpeling dijen uit vanuit één punt, daarna komt de pay-off regel voor regel in beeld. Bij verder scrollen groeit de rimpeling mee.
-- **Eén impuls, drie manieren:** een kleine ruit groeit tijdens het scrollen uit tot drie ringen; de lijnen boven Richting, Verbinding en Uitvoering lopen mee.
+- **Blue Delta (vier bouwstenen):** een kleine ruit groeit tijdens het scrollen uit tot ringen; de lijnen boven de vier bouwstenen lopen mee.
 - **Lagenband:** de chevrons schuiven per laag binnen.
 - **Impact:** de kerncijfers tellen op.
 - **Reactie op de bezoeker:** in knoppen schuiven de drie pijltjes bij aanwijzen iets naar rechts, na elkaar (eerst de rechtse, dan de middelste, dan de linkse); pijltjes in links schuiven mee, tegels en foto's bewegen licht bij aanwijzen, de header wordt compact en verdwijnt bij omlaag scrollen.
@@ -85,3 +85,10 @@ Voor de livegang: een Adobe Fonts-webproject aanmaken en de kit-link in `index.h
 - Subpagina's, zoekfunctie en een CMS
 - Echte koppelingen: links naar opgaven en programma's zijn nu placeholders (`#`)
 - Versturen van het formulier: de controle werkt, het verzenden moet in de bouw worden gekoppeld
+
+## Correcties Okkinga Preview (9 december 2026, verwerkt 14 december)
+- Wat wij zijn → Blue Delta met de vier bouwstenen (jaarplan H2).
+- Waarom → De economische opgave, met de woorden van jaarplan H1 en een knop naar het jaarplan (nu naar `#jaarplan`, tot de online versie van het jaarplan een eigen adres heeft). Nieuwe foto: luchtfoto van de industriehaven van Harlingen (Hesmerg, uit de aangeleverde jaarplanbeelden).
+- Wat EBF doet → kop en intro met de woorden van jaarplan H4 ("Van netwerkorganisatie naar strategisch platform").
+- Opgaven heten nu Human capital, Innovatie, Vestigingsklimaat en Productiviteit.
+- Open: het nieuwe logo van WRK.frl (nog niet aangeleverd).
