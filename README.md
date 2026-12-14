@@ -91,4 +91,4 @@ Voor de livegang: een Adobe Fonts-webproject aanmaken en de kit-link in `index.h
 - Waarom → De economische opgave, met de woorden van jaarplan H1 en een knop naar het jaarplan (nu naar `#jaarplan`, tot de online versie van het jaarplan een eigen adres heeft). Nieuwe foto: luchtfoto van de industriehaven van Harlingen (Hesmerg, uit de aangeleverde jaarplanbeelden).
 - Wat EBF doet → kop en intro met de woorden van jaarplan H4 ("Van netwerkorganisatie naar strategisch platform").
 - Opgaven heten nu Human capital, Innovatie, Vestigingsklimaat en Productiviteit.
-- Open: het nieuwe logo van WRK.frl (nog niet aangeleverd).
+- Nieuw logo WRK.frl (blauw-groen, `assets/logos/wrk.webp`) op de programmakaart en in de popup.
