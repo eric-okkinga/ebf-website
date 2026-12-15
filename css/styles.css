@@ -160,7 +160,7 @@ h2 {
 .hero { position: relative; height: clamp(40rem, 55.6vw, 50rem); overflow: hidden; color: #fff; isolation: isolate; background: var(--inkt-2); }
 .hero__media, .hero__video, .hero__shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__video { object-fit: cover; object-position: 40% 50%; }
-/* Keyvisuals (jaarplan p.1 en p.6): podium van 1920×1080 dat de hero vult (schaal via JS: --kv-scale) */
+/* Keyvisuals (jaarplan, beeld 1, 3 en 5): podium van 1920×1080 dat de hero vult (schaal via JS: --kv-scale) */
 .hero__kv { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
 .kvs {
   position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden;

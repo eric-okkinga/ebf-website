@@ -51,7 +51,7 @@
   else if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]).then(startHero);
   else startHero();
 
-  /* keyvisuals om en om: elke keyvisual bouwt zich op (~2,7 s), daarna een korte pauze, dan komt de volgende eroverheen.
+  /* keyvisuals na elkaar (boer, haven, lab): elke keyvisual bouwt zich op (~2,7 s), daarna een korte pauze, dan komt de volgende eroverheen.
      Loopt alleen als de header in beeld is en het tabblad zichtbaar is. */
   function startKv() {
     const kvs = $$('.kvs');
