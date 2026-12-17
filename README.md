@@ -34,7 +34,13 @@ en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar b
 - **Blue Delta** (`blue-delta.html`, tekst uit jaarplan H2): missie 2030, de vier bouwstenen (overzicht met ankers, daarna per bouwsteen beeld en tekst om en om) en een blok met de doorverwijzing naar de Blue Delta Monitor (bluedeltamonitor.nl).
 - **Friese speerpunten** (`friese-speerpunten.html`, tekst uit jaarplan 5.1): rol van EBF, circulariteit als vlaggenschip, de twee clusters met elk twee pijlers (zelfde opbouw als de bouwstenen van Blue Delta) en de acties voor 2027.
 - **MKB-ondersteuning** (`mkb-ondersteuning.html`, tekst uit jaarplan 5.2): twee kerncijfers, Ynbusiness als mkb-lijn van EBF, vier thema's, de vier pijlers voor 2027 en een contactblok met doorverwijzing naar ynbusiness.nl.
-- De andere zeven subpagina's zijn nog tijdelijk ("Wordt uitgewerkt", met de bron in het jaarplan).
+- **Strategische thema’s** (`strategische-themas.html`, jaarplan H2): de drie thema’s innovatie, productiviteit en human capital, met verwijzingen naar de programma’s. De doelen per thema volgen (samen met de Board).
+- **Vestigingskracht** (`vestigingskracht.html`, jaarplan 5.3): vier kerncijfers, de stip op de horizon 2035, drie pijlers met per pijler de acties 2027 en contact (Justin Rienks).
+- **Human capital** (`human-capital.html`, jaarplan 5.4): Friese Talentstrategie, samenwerking, drie pijlers, acties 2027, WRK.frl/ en Talenthouse, en contact (Vincent Kersten).
+- **Vitale economie** (`vitale-economie.html`, jaarplan 5.5): rol van EBF, twee pijlers, de allianties VKAF, TAF en FVA, nieuwe allianties en contact (Marjan Soepboer).
+- **Verbonden programma’s** (`verbonden-programmas.html`, jaarplan 5.6): Founded, EuropaPact Fryslân en het Onderwijsakkoord Fryslân.
+- **RvT, RvA en Board** (`board.html`, jaarplan H3 en bijlage 1): drie lagen (richting, organiseren, handelen), de leden van de Raad van Advies en de Board (met initialen; foto’s volgen) en een plek voor de Raad van Toezicht (tekst volgt).
+- **Organisatie EBF** (`organisatie.html`, jaarplan H3, H4 en H6): uitvoeringsorganisatie, werkwijze in vijf stappen, achterban, schaalniveaus, van netwerkorganisatie naar strategisch platform, jaardoelen 2027 en bedrijfsvoering.
 
 ## Doelgroepkiezer en jaarplan
 - **Ik ben…** (in de Programma's-sectie, onder de carrousel): kies Ondernemer, Onderwijs en kennis, Overheid of Talent. De carrousel erboven toont dan alleen de programma's voor die doelgroep; "Toon alle programma's" of nogmaals klikken zet het filter uit.

@@ -16,7 +16,7 @@ import html
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "2026-12-17d"  # cache-versie voor css/js op nieuwe pagina's
+V = "2026-12-17e"  # cache-versie voor css/js op nieuwe pagina's
 
 # rubriek-id, naam, [(pagina, titel, korte omschrijving, bron in het jaarplan)]
 MENU = [
