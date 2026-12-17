@@ -21,14 +21,55 @@
   /* ---------- mobiel menu ---------- */
   const toggle = $('[data-menu-toggle]');
   const menu = $('[data-menu]');
+  const subItems = $$('[data-sub]');
+  const desktop = window.matchMedia('(min-width: 73.8125em)');
+  const setSub = (li, open) => {
+    li.classList.toggle('is-open', open);
+    $('.main-nav__top', li).setAttribute('aria-expanded', String(open));
+  };
+  const closeSubs = (except) => subItems.forEach(li => { if (li !== except) setSub(li, false); });
   const setMenu = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
     document.documentElement.classList.toggle('is-menu-open', open);
     if (open) header.classList.remove('is-hidden');
+    // op mobiel staat de rubriek van de huidige pagina al open
+    if (open) subItems.forEach(li => setSub(li, li.classList.contains('is-current')));
   };
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); } });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) { setMenu(false); closeSubs(); } });
+
+  /* uitklapmenu per rubriek: desktop opent bij aanwijzen (met korte vertraging bij weggaan) en bij klikken;
+     tablet en mobiel klappen de rubriek open in het menupaneel */
+  subItems.forEach((li) => {
+    const btn = $('.main-nav__top', li);
+    let leaveTimer = null, hoverAt = 0;
+    btn.addEventListener('click', () => {
+      const isOpen = li.classList.contains('is-open');
+      // net geopend door aanwijzen: een klik houdt hem open in plaats van hem meteen weer te sluiten
+      const open = desktop.matches && performance.now() - hoverAt < 500 ? true : !isOpen;
+      if (desktop.matches) closeSubs(li);
+      setSub(li, open);
+    });
+    li.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || !desktop.matches) return;
+      clearTimeout(leaveTimer);
+      if (!li.classList.contains('is-open')) hoverAt = performance.now();
+      closeSubs(li); setSub(li, true);
+    });
+    li.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse' || !desktop.matches) return;
+      leaveTimer = setTimeout(() => setSub(li, false), 200);
+    });
+    li.addEventListener('focusout', (e) => { if (desktop.matches && !li.contains(e.relatedTarget)) setSub(li, false); });
+  });
+  document.addEventListener('click', (e) => { if (desktop.matches && !e.target.closest('[data-sub]')) closeSubs(); });
+  desktop.addEventListener('change', () => closeSubs());
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const openSub = subItems.find(li => li.classList.contains('is-open'));
+    if (desktop.matches && openSub) { setSub(openSub, false); $('.main-nav__top', openSub).focus(); return; }
+    if (toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+  });
 
   /* ---------- actieve menu-item volgt de sectie in beeld ---------- */
   const navLinks = $$('.main-nav ul a').filter(a => (a.getAttribute('href') || '').startsWith('#'));
@@ -113,14 +154,15 @@
 
   /* ---------- kerncijfers tellen op ---------- */
   const counters = $$('[data-count]');
+  const fmt = (n) => n.toLocaleString('nl-NL');   // 23000 → 23.000
   const runCount = (el) => {
     const end = Number(el.dataset.count);
-    if (reduce || end <= 1) { el.textContent = String(end); return; }
+    if (reduce || end <= 1) { el.textContent = fmt(end); return; }
     const dur = 1400, t0 = performance.now();
     const step = (t) => {
       const p = clamp((t - t0) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = String(Math.round(end * eased));
+      el.textContent = fmt(Math.round(end * eased));
       if (p < 1) requestAnimationFrame(step);
     };
     el.textContent = '0';
