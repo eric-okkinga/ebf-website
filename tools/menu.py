@@ -16,7 +16,7 @@ import html
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-V = "2026-12-17b"  # cache-versie voor css/js op nieuwe pagina's
+V = "2026-12-17c"  # cache-versie voor css/js op nieuwe pagina's
 
 # rubriek-id, naam, [(pagina, titel, korte omschrijving, bron in het jaarplan)]
 MENU = [
@@ -26,7 +26,7 @@ MENU = [
     ]),
     ("waar-we-aan-werken", "Waar we aan werken", [
         ("strategische-themas", "Strategische thema’s", "Innovatie, arbeidsproductiviteit en talentontwikkeling.", "hoofdstuk 2"),
-        ("friese-speerpunten", "Friese speerpunten", "Water, bodem, agrofood en circulaire materialen.", "hoofdstuk 5.1"),
+        ("friese-speerpunten", "Friese speerpunten", "Water en bodem, agrofood, hightech en maritiem.", "hoofdstuk 5.1"),
     ]),
     ("programmas", "Programma’s", [
         ("mkb-ondersteuning", "MKB-ondersteuning", "Een toekomstbestendig mkb, met Ynbusiness.", "hoofdstuk 5.2"),

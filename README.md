@@ -32,7 +32,8 @@ en ga naar http://localhost:8765. (Dubbelklikken op index.html werkt ook, maar b
 - **Menu aanpassen:** wijzig `MENU` in `tools/menu.py` en draai `python3 tools/menu.py`. Het script vervangt de blokken tussen `<!-- menu:start/end -->`, `<!-- footer-nav:start/end -->` en `<!-- rubriek:start/end -->` in alle pagina's. De actieve pagina komt uit `<meta name="ebf:pagina">`. Ontbrekende subpagina's maakt het aan als tijdelijke pagina.
 - **Sjabloon:** `economische-opgave.html` (tekst uit jaarplan H1): blauwe kop met kruimelpad, rubriek, titel, intro en knoppen naar de andere pagina's in de rubriek; breed beeld; intro met kerncijfer; cijferband (tellers); kernzin met toelichting; context met kaarten; Verder lezen; oproep Breng een vraagstuk in. Beelden voor subpagina's staan in `assets/img/sub/`.
 - **Blue Delta** (`blue-delta.html`, tekst uit jaarplan H2): missie 2030, de vier bouwstenen (overzicht met ankers, daarna per bouwsteen beeld en tekst om en om) en een blok met de doorverwijzing naar de Blue Delta Monitor (bluedeltamonitor.nl).
-- De andere negen subpagina's zijn nog tijdelijk ("Wordt uitgewerkt", met de bron in het jaarplan).
+- **Friese speerpunten** (`friese-speerpunten.html`, tekst uit jaarplan 5.1): rol van EBF, circulariteit als vlaggenschip, de twee clusters met elk twee pijlers (zelfde opbouw als de bouwstenen van Blue Delta) en de acties voor 2027.
+- De andere acht subpagina's zijn nog tijdelijk ("Wordt uitgewerkt", met de bron in het jaarplan).
 
 ## Doelgroepkiezer en jaarplan
 - **Ik ben…** (in de Programma's-sectie, onder de carrousel): kies Ondernemer, Onderwijs en kennis, Overheid of Talent. De carrousel erboven toont dan alleen de programma's voor die doelgroep; "Toon alle programma's" of nogmaals klikken zet het filter uit.
@@ -92,7 +93,7 @@ Voor de livegang: een Adobe Fonts-webproject aanmaken en de kit-link in `index.h
 - Doelgroepen per programma zijn een voorstel (`data-voor` in index.html), laten controleren door EBF
 - Popup-teksten van Friese Kansen'24 en de Verkiezing Friese Onderneming van het Jaar, en de url's van Human Capital en de Verkiezing: laten aanvullen of controleren door EBF
 - De downloadknop van het jaarplan heeft nog geen pdf; de cover komt uit Ontwerp_Jaarplan_4_VersieA
-- Negen subpagina's (Economische opgave en Blue Delta zijn uitgewerkt), zoekfunctie en een CMS
+- Acht subpagina's (Economische opgave, Blue Delta en Friese speerpunten zijn uitgewerkt), zoekfunctie en een CMS
 - Echte koppelingen: links naar opgaven en programma's zijn nu placeholders (`#`)
 - Versturen van het formulier: de controle werkt, het verzenden moet in de bouw worden gekoppeld
 
